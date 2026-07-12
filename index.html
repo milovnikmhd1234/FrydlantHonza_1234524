@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frýdlant - Roblox Komunita</title>
+    <style>
+        :root {
+            --bg-dark: #12121c;
+            --bg-sidebar: #1a1a2e;
+            --primary-color: #00e676;
+            --text-color: #ffffff;
+            --text-muted: #94a3b8;
+            --roblox-red: #f63b2f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Postranní panel (Sidebar) */
+        aside {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid rgba(255, 255, 255, 0.05);
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-color);
+        }
+
+        .sidebar-header span {
+            color: var(--roblox-red);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            padding: 14px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--primary-color);
+        }
+
+        .menu-item.active {
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Hlavní obsah */
+        main {
+            margin-left: 260px;
+            flex: 1;
+            padding: 40px;
+            max-width: 1200px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+
+        /* Herní karty */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Tlačítka */
+        .btn {
+            display: inline-block;
+            background-color: var(--roblox-red);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #d82d24;
+        }
+
+        /* Responzivita pro mobily */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            aside { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 2px solid rgba(255, 255, 255, 0.05); }
+            .sidebar-menu { flex-direction: row; justify-content: center; padding: 10px; }
+            main { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Postranní panel (Sidebar) -->
+    <aside>
+        <div class="sidebar-header">
+            <h1>Frýdlant<span>.</span></h1>
+            <p style="margin: 0; font-size: 12px; color: var(--roblox-red); font-weight: bold; text-transform: uppercase;">Roblox Edition</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-item active" onclick="switchPage('uvod', event)">🏠 Úvod</li>
+            <li class="menu-item" onclick="switchPage('hry', event)">🎮 Naše hry</li>
+            <li class="menu-item" onclick="switchPage('pripoj-se', event)">🚀 Připoj se</li>
+        </ul>
+    </aside>
+
+    <!-- Hlavní obsah webu -->
+    <main>
+        
+        <!-- Stránka 1: Úvod -->
+        <section id="uvod" class="page active">
+            <h2>Vítej v Roblox komunitě Frýdlant!</h2>
+            <p>Jsme parta hráčů a tvůrců, která přenáší atmosféru a ikonická místa Frýdlantu do světa Robloxu. Stavíme, hrajeme roleplay a bavíme se spolu. Přidej se k nám a objevuj virtuální repliku našeho města!</p>
+            <button class="btn" onclick="document.querySelector('.sidebar-menu .menu-item:nth-child(2)').click()">Prozkoumat světy</button>
+        </section>
+
+        <!-- Stránka 2: Hry / Světy -->
+        <section id="hry" class="page">
+            <h2>Naše Roblox Projekty</h2>
+            <p>Podívej se na mapy a světy, které v rámci Frýdlantu aktuálně vyvíjíme nebo už na nich hrajeme.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>🏰 Frýdlantský Zámek RP</h3>
+                    <p>Historická replika zámku přizpůsobená pro pořádný roleplay. Staň se průvodcem, rytířem nebo obyčejným turistou.</p>
+                    <span style="color: var(--primary-color); font-weight: bold;">Stav: Ve vývoji</span>
+                </div>
+                <div class="card">
+                    <h3>🏢 Městské Centrum</h3>
+                    <p>Procházej se po náměstí, navštiv obchody nebo si najdi práci v našem virtuálním Frýdlantu. Nechybí ani policejní stanice a hasiči.</p>
+                    <span style="color: #e2b714; font-weight: bold;">Stav: Alfa testování</span>
+                </div>
+                <div class="card">
+                    <h3>🌲 Obří Sud - Obora</h3>
+                    <p>Závodní a odpočinková mapa inspirovaná okolní přírodou a cyklostezkami Singltreku.</p>
+                    <span style="color: var(--text-muted); font-weight: bold;">Stav: Plánováno</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stránka 3: Připoj se -->
+        <section id="pripoj-se" class="page">
+            <h2>Chceš hrát s námi?</h2>
+            <p>Hledáme nové hráče, buildery (stavitele) i skriptéry. Je úplně jedno, jestli Roblox jen hraješ, nebo v něm umíš i tvořit.</p>
+            
+            <div class="card" style="max-width: 500px; margin-bottom: 20px;">
+                <h3>Jak na to:</h3>
+                <p>1. Vyhledej si na Robloxu naši skupinu "Frýdlant Roblox".<br>
+                   2. Požádej o přijetí.<br>
+                   3. Sleduj novinky a připoj se na náš herní server, kdykoliv budeme online!</p>
+            </div>
+            
+            <a href="https://www.roblox.com" target="_blank" class="btn">Otevřít Roblox</a>
+        </section>
+
+    </main>
+
+    <!-- JavaScript pro přepínání stránek -->
+    <script>
+        function switchPage(pageId, event) {
+            // Skrýt všechny stránky
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Odebrat active třídu ze všech menu položek
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+
+            // Zobrazit vybranou stránku
+            document.getElementById(pageId).classList.add('active');
+
+            // Označit aktivní položku v menu
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
